@@ -211,9 +211,9 @@ export default function Home() {
           </div>
           <div>
             <h3 className="text-sm font-semibold text-white">Contacto</h3>
-            <p className="mt-4 text-sm">Canales de contacto pendientes de configurar.</p>
+            <p className="mt-4 text-sm">Escríbenos desde el formulario de diagnóstico y te respondemos por correo.</p>
             <a href="#diagnostico" className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-teal-500 hover:text-white">
-              Usar el formulario de diagnóstico <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              Solicitar diagnóstico <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
         </div>

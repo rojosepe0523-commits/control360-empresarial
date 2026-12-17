@@ -38,6 +38,7 @@ npm run build:static     # genera la carpeta out/
 | Build command | `npm run build:static` |
 | Build output directory | `out` |
 | Variable de entorno | `NODE_VERSION` = `22` |
+| Variable requerida | `NEXT_PUBLIC_WEB3FORMS_KEY` = clave de acceso de Web3Forms (formulario de diagnóstico) |
 | Variable opcional | `NEXT_PUBLIC_SITE_URL` = URL final (para la imagen de vista previa) |
 
 Cada `git push` a `main` publica una nueva versión.
@@ -112,16 +113,26 @@ Para regenerar los datos: `python3 scripts/generate-data.py`.
 | Gráficos del dashboard | **Implementado** |
 | Validación de saldo antes de aprobar una compra | **Implementado** (regla real sobre datos ficticios) |
 | Exportación de reportes a CSV e impresión | **Implementado** (en el navegador) |
-| Validación del formulario de diagnóstico | **Implementado** |
+| Formulario de diagnóstico | **Implementado**: valida los datos y envía la solicitud por correo mediante Web3Forms |
 | Creación de proyectos y solicitudes de compra | **Simulado**: se guarda solo en el navegador (localStorage) |
 | Cambios de estado de compras y actividades | **Simulado**: no hay aprobadores reales ni notificaciones |
-| Envío del formulario de diagnóstico | **No implementado**: no envía ni almacena datos (se indica en pantalla) |
 | Autenticación, usuarios, roles y permisos | **No implementado** |
 | Base de datos, API, integración con ERP o proveedores | **No implementado** |
 | Automatización de procesos | Se presenta como servicio; en la demo se ilustra con reglas y reportes |
 
 El botón **Restablecer datos** (barra superior de la demo) devuelve todo al estado inicial.
 
+## Formulario de diagnóstico (contacto real)
+
+Las solicitudes se envían a [Web3Forms](https://web3forms.com), que las reenvía por correo al buzón asociado a la clave de acceso (plan gratuito: 250 envíos al mes). El correo llega con *Responder a* apuntando al correo del interesado, para contestarle directamente.
+
+1. Crea la clave en https://web3forms.com con el correo que recibirá las solicitudes; llega por correo.
+2. En local: crea `.env.local` con `NEXT_PUBLIC_WEB3FORMS_KEY=tu-clave`.
+3. En Cloudflare Pages: Settings → Variables and Secrets → agrega `NEXT_PUBLIC_WEB3FORMS_KEY` y vuelve a desplegar.
+4. Para cambiar el correo de destino, genera una clave nueva con el otro correo y reemplaza la variable.
+
+Incluye validación, autorización de tratamiento de datos, campo anti-spam y mensajes de error si el envío falla. Sin clave configurada, el formulario informa que el canal no está disponible.
+
 ## Pendientes antes de un piloto real
 
-Backend y base de datos, autenticación y roles, auditoría persistente, envío real del formulario, carga de datos reales (Excel/ERP), canales de contacto, dominio y políticas de tratamiento de datos.
+Backend y base de datos, autenticación y roles, auditoría persistente, carga de datos reales (Excel/ERP), canales de contacto, dominio y políticas de tratamiento de datos.

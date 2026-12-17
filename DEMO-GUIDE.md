@@ -56,7 +56,7 @@
 | ¿Se integra con nuestro ERP? | La demo no tiene integraciones. Las integraciones se evalúan en el diagnóstico según su sistema. |
 | ¿Cuánto ahorraremos? | Depende de su punto de partida; el diagnóstico permite estimarlo con sus propios procesos. No prometemos cifras sin medir. |
 | ¿Tiene usuarios y permisos? | No en la demo. Es parte del alcance de una implementación. |
-| ¿El formulario envía la solicitud? | No. Por ahora solo valida los datos; el canal de contacto está pendiente de configurar. |
+| ¿El formulario envía la solicitud? | Sí. La solicitud llega por correo y se responde directamente al interesado. |
 
 ## Si algo sale mal
 
