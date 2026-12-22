@@ -7,10 +7,10 @@ import { Logo } from "@/components/Logo";
 import { buttonClass } from "@/components/ui/Button";
 
 const links = [
-  { href: "#problemas", label: "Problemas" },
-  { href: "#soluciones", label: "Soluciones" },
-  { href: "#beneficios", label: "Beneficios" },
-  { href: "#demostracion", label: "Demostración" },
+  { href: "/#soluciones", label: "Plataforma" },
+  { href: "/servicios", label: "Servicios" },
+  { href: "/#beneficios", label: "Beneficios" },
+  { href: "/#demostracion", label: "Demostración" },
 ];
 
 export function SiteHeader() {
@@ -26,7 +26,7 @@ export function SiteHeader() {
         </nav>
         <div className="hidden items-center gap-2 md:flex">
           <Link href="/demo" className={buttonClass("ghost", "sm")}>Explorar demostración</Link>
-          <a href="#diagnostico" className={buttonClass("primary", "sm")}>Solicitar diagnóstico</a>
+          <a href="/#diagnostico" className={buttonClass("primary", "sm")}>Solicitar diagnóstico</a>
         </div>
         <button
           type="button"
@@ -46,7 +46,7 @@ export function SiteHeader() {
           ))}
           <div className="mt-4 grid gap-2">
             <Link href="/demo" className={buttonClass("secondary", "md")}>Explorar demostración</Link>
-            <a href="#diagnostico" onClick={() => setOpen(false)} className={buttonClass("primary", "md")}>Solicitar diagnóstico</a>
+            <a href="/#diagnostico" onClick={() => setOpen(false)} className={buttonClass("primary", "md")}>Solicitar diagnóstico</a>
           </div>
         </nav>
       )}

@@ -1,0 +1,44 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Logo } from "@/components/Logo";
+import { SERVICIOS } from "@/data/servicios";
+
+export function SiteFooter() {
+  return (
+    <footer className="bg-navy-950 text-white/70">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <Logo variant="light" />
+          <p className="mt-4 max-w-sm text-sm leading-relaxed">
+            Plataforma, capacitación, diseño web y automatización con IA para empresas que quieren dejar atrás los archivos dispersos y el trabajo manual repetitivo.
+          </p>
+        </div>
+        <div>
+          <h3 className="text-sm font-semibold text-white">Soluciones</h3>
+          <ul className="mt-4 space-y-2 text-sm">
+            {SERVICIOS.map((s) => (
+              <li key={s.id}><Link href={s.href} className="hover:text-white">{s.titulo}</Link></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="text-sm font-semibold text-white">Contacto</h3>
+          <p className="mt-4 text-sm">Escríbenos desde el formulario de diagnóstico y te respondemos por correo.</p>
+          <Link href="/#diagnostico" className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-teal-500 hover:text-white">
+            Solicitar diagnóstico <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-white/50 sm:flex-row sm:justify-between">
+          <span>© {new Date().getFullYear()} Control360 Empresarial.</span>
+          <span>
+            Diseñado y desarrollado por{" "}
+            <a href="https://github.com/rojosepe0523-commits" className="text-white/70 underline-offset-2 hover:text-white hover:underline">Roberto José Serrano Pérez</a>
+            {" "}· Los ejemplos y la demostración usan datos ficticios.
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
+}

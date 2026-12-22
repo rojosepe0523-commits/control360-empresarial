@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertCircle, CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Field, Input, Select, Textarea } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
 import { WEB3FORMS_ENDPOINT, WEB3FORMS_KEY, formularioConfigurado } from "@/lib/contacto";
@@ -14,6 +14,9 @@ const necesidades = [
   "Seguimiento de actividades",
   "Indicadores y reportes",
   "Automatización de procesos",
+  "Capacitación",
+  "Diseño de página web",
+  "Automatización con IA",
 ];
 
 type Campo = "nombre" | "empresa" | "correo" | "telefono" | "sector" | "necesidad" | "comentario";
@@ -42,6 +45,16 @@ export function DiagnosticForm() {
   const [errores, setErrores] = useState<Errores>({});
   const [estado, setEstado] = useState<Estado>({ tipo: "editando" });
   const [trampa, setTrampa] = useState(false); // campo oculto anti-spam
+
+  // Preselecciona la necesidad cuando se llega desde una página de servicio (/?necesidad=...#diagnostico)
+  useEffect(() => {
+    try {
+      const n = new URLSearchParams(window.location.search).get("necesidad");
+      if (n && necesidades.includes(n)) setDatos((d) => ({ ...d, necesidad: n }));
+    } catch {
+      /* sin parámetros */
+    }
+  }, []);
 
   const set = (k: Campo) => (e: { target: { value: string } }) => setDatos((d) => ({ ...d, [k]: e.target.value }));
 

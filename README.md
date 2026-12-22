@@ -59,6 +59,13 @@ Cada `git push` a `main` publica una nueva versión.
 | Ruta | Contenido |
 |---|---|
 | `/` | Sitio comercial: inicio, problemas, soluciones, beneficios, demostración, solicitud de diagnóstico y footer |
+| `/servicios` | Portafolio de soluciones |
+| `/servicios/capacitaciones` | Catálogo de 6 programas, recomendador por retos y agenda de ejemplo |
+| `/servicios/diseno-web` | Tipos de proyecto y tres sitios de ejemplo navegables |
+| `/servicios/diseno-web/cafe-altamira` | Ejemplo: landing page con menú, horario y reservas |
+| `/servicios/diseno-web/ceiba-contadores` | Ejemplo: sitio corporativo con servicios, preguntas y contacto |
+| `/servicios/diseno-web/ferreteria-el-roble` | Ejemplo: catálogo con cotizador (subtotal, IVA y total) |
+| `/servicios/automatizaciones-ia` | Casos de uso y demostraciones: clasificar solicitudes, leer facturas, resumir reuniones |
 | `/demo` | Dashboard gerencial |
 | `/demo/proyectos` | Gestión de proyectos |
 | `/demo/presupuesto` | Control presupuestal (acepta `?proyecto=HZ-2401`) |
@@ -113,6 +120,8 @@ Para regenerar los datos: `python3 scripts/generate-data.py`.
 | Gráficos del dashboard | **Implementado** |
 | Validación de saldo antes de aprobar una compra | **Implementado** (regla real sobre datos ficticios) |
 | Exportación de reportes a CSV e impresión | **Implementado** (en el navegador) |
+| Ejemplos de diseño web (menús, filtros, cotizador) | **Implementado** en el navegador; sus formularios de contacto y reservas son demostrativos y no envían datos |
+| Demostraciones de automatización con IA | **Simuladas**: reglas y patrones en el navegador; no llaman a un modelo de IA (se indica en pantalla) |
 | Formulario de diagnóstico | **Implementado**: valida los datos y envía la solicitud por correo mediante Web3Forms |
 | Creación de proyectos y solicitudes de compra | **Simulado**: se guarda solo en el navegador (localStorage) |
 | Cambios de estado de compras y actividades | **Simulado**: no hay aprobadores reales ni notificaciones |
