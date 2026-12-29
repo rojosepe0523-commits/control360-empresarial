@@ -35,7 +35,8 @@ export function SiteFooter() {
           <span>
             Diseñado y desarrollado por{" "}
             <a href="https://github.com/rojosepe0523-commits" className="text-white/70 underline-offset-2 hover:text-white hover:underline">Roberto José Serrano Pérez</a>
-            {" "}· Los ejemplos y la demostración usan datos ficticios.
+            {" "}· Los ejemplos y la demostración usan datos ficticios. ·{" "}
+            <Link href="/politica-de-datos" className="text-white/70 underline-offset-2 hover:text-white hover:underline">Política de datos</Link>
           </span>
         </div>
       </div>

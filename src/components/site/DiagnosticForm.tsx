@@ -18,6 +18,7 @@ const necesidades = [
   "Diseño de página web",
   "Automatización con IA",
   "Consultoría SAP o datos",
+  "Consulta sobre mis datos personales",
 ];
 
 type Campo = "nombre" | "empresa" | "correo" | "telefono" | "sector" | "necesidad" | "comentario";
@@ -175,7 +176,7 @@ export function DiagnosticForm() {
               className="mt-0.5 h-4 w-4 shrink-0 accent-teal-600"
               aria-invalid={!!errores.autoriza}
             />
-            <span>Autorizo el uso de mis datos únicamente para ser contactado sobre esta solicitud de diagnóstico.</span>
+            <span>Autorizo el tratamiento de mis datos para ser contactado sobre esta solicitud, según la <a href="/politica-de-datos" target="_blank" rel="noopener" className="font-medium text-navy-700 underline underline-offset-2">política de tratamiento de datos</a>.</span>
           </label>
           {errores.autoriza && <p className="mt-1.5 text-xs text-bad">{errores.autoriza}</p>}
         </div>
