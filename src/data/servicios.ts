@@ -4,7 +4,7 @@
  * No se incluyen precios, clientes, testimonios ni resultados inventados.
  */
 
-export type LineaServicio = "plataforma" | "capacitaciones" | "diseno-web" | "automatizaciones-ia";
+export type LineaServicio = "plataforma" | "capacitaciones" | "diseno-web" | "automatizaciones-ia" | "tableros-bi" | "sap-datos";
 
 export interface ResumenServicio {
   id: LineaServicio;
@@ -47,6 +47,14 @@ export const SERVICIOS: ResumenServicio[] = [
     href: "/servicios/automatizaciones-ia",
     incluye: ["Clasificación de correos y solicitudes", "Extracción de datos de documentos", "Resúmenes y respuestas asistidas", "Integración con hojas, ERP y correo"],
     necesidad: "Automatización con IA",
+  },
+  {
+    id: "tableros-bi",
+    titulo: "Tableros de BI",
+    resumen: "Tableros en Power BI, Qlik o web conectados a tus fuentes, con indicadores que se actualizan solos.",
+    href: "/servicios/tableros-bi",
+    incluye: ["Ventas, presupuesto, cartera y operación", "Conexión a ERP, facturación u hojas", "Actualización programada", "Accesos por rol y capacitación"],
+    necesidad: "Indicadores y reportes",
   },
 ];
 

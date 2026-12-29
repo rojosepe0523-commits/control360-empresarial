@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, Bot, GraduationCap, LayoutTemplate } from "lucide-react";
+import { ArrowRight, BarChart3, Bot, DatabaseZap, GraduationCap, LayoutTemplate } from "lucide-react";
 import { SERVICIOS } from "@/data/servicios";
 
-const ICONOS = { capacitaciones: GraduationCap, "diseno-web": LayoutTemplate, "automatizaciones-ia": Bot } as const;
+const ICONOS = { capacitaciones: GraduationCap, "diseno-web": LayoutTemplate, "automatizaciones-ia": Bot, "tableros-bi": BarChart3, "sap-datos": DatabaseZap } as const;
 
 export function ServiciosSection({ titulo = true }: { titulo?: boolean }) {
   const servicios = SERVICIOS.filter((s) => s.id !== "plataforma");
@@ -16,7 +16,7 @@ export function ServiciosSection({ titulo = true }: { titulo?: boolean }) {
             <p className="mt-3 text-ink-soft">Cada línea tiene ejemplos desarrollados que puedes recorrer antes de hablar con nosotros.</p>
           </div>
         )}
-        <div className={`${titulo ? "mt-12" : ""} grid gap-6 md:grid-cols-3`}>
+        <div className={`${titulo ? "mt-12" : ""} grid gap-6 md:grid-cols-2 lg:grid-cols-3`}>
           {servicios.map((s) => {
             const Icon = ICONOS[s.id as keyof typeof ICONOS];
             return (
