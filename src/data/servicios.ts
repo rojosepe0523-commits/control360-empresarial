@@ -56,6 +56,14 @@ export const SERVICIOS: ResumenServicio[] = [
     incluye: ["Ventas, presupuesto, cartera y operación", "Conexión a ERP, facturación u hojas", "Actualización programada", "Accesos por rol y capacitación"],
     necesidad: "Indicadores y reportes",
   },
+  {
+    id: "sap-datos",
+    titulo: "SAP y gobierno de datos",
+    resumen: "Roles y autorizaciones SAP, segregación de funciones, auditoría funcional y calidad de datos maestros.",
+    href: "/servicios/sap-datos",
+    incluye: ["Matriz de segregación de funciones", "Revisión de accesos críticos", "Depuración de datos maestros", "Reglas y responsables de datos"],
+    necesidad: "Consultoría SAP o datos",
+  },
 ];
 
 /* ---------------------------------------------------------------- Capacitaciones */

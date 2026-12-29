@@ -17,6 +17,7 @@ const necesidades = [
   "Capacitación",
   "Diseño de página web",
   "Automatización con IA",
+  "Consultoría SAP o datos",
 ];
 
 type Campo = "nombre" | "empresa" | "correo" | "telefono" | "sector" | "necesidad" | "comentario";
