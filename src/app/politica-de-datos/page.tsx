@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { PERFIL } from "@/data/perfil";
 
 export const metadata: Metadata = {
   title: "Política de tratamiento de datos personales",
@@ -16,7 +17,7 @@ const secciones: { t: string; c: React.ReactNode }[] = [
     c: (
       <p>
         Roberto José Serrano Pérez, persona natural, con domicilio en el Valle del Cauca, Colombia, es el responsable del tratamiento de los datos
-        personales recolectados en este sitio. Canal de atención: el <Link href="/?necesidad=Consulta%20sobre%20mis%20datos%20personales#diagnostico" className="font-medium text-navy-700 underline underline-offset-2">formulario de contacto</Link>, seleccionando «Consulta sobre mis datos personales».
+        personales recolectados en este sitio. Canales de atención: correo electrónico <a href={`mailto:${PERFIL.correo}`} className="font-medium text-navy-700 underline underline-offset-2">{PERFIL.correo}</a>, WhatsApp {PERFIL.whatsappVisible}, o el <Link href="/?necesidad=Consulta%20sobre%20mis%20datos%20personales#diagnostico" className="font-medium text-navy-700 underline underline-offset-2">formulario de contacto</Link>, seleccionando «Consulta sobre mis datos personales».
       </p>
     ),
   },

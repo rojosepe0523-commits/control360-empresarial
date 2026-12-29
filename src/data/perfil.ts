@@ -9,6 +9,11 @@ export const PERFIL = {
   titulo: "Ingeniero de Sistemas · Especialista en Gestión y Dirección de Proyectos",
   ubicacion: "Valle del Cauca, Colombia",
   github: "https://github.com/rojosepe0523-commits",
+  linkedin: "https://www.linkedin.com/in/roberto-jos%C3%A9-serrano-perez-aa9170398/",
+  correo: "robertoserrano1988@outlook.com",
+  whatsapp: "573187094188",
+  whatsappVisible: "318 709 4188",
+  foto: "/roberto-serrano.jpg",
   resumen:
     "Más de 10 años implementando tecnología en empresas: ERP SAP S/4HANA, inteligencia de negocios, gobierno de datos y automatización de procesos. Hoy coordino plataformas tecnológicas en una empresa del sector construcción e ingeniería, donde construyo aplicaciones, tableros y automatizaciones con IA para áreas operativas y administrativas.",
   enfoque:

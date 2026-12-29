@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Award, MapPin } from "lucide-react";
+import { ArrowRight, Award, Mail, MapPin } from "lucide-react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { buttonClass } from "@/components/ui/Button";
@@ -20,23 +20,23 @@ function GitHubIcon() {
 }
 
 export default function SobreMiPage() {
-  const iniciales = PERFIL.nombre.split(" ").filter((_, i) => i === 0 || i === 2).map((p) => p[0]).join("");
   return (
     <>
       <SiteHeader />
       <main>
         <section className="border-b border-line bg-mist">
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-[auto_1fr] md:py-20">
-            <div className="flex h-36 w-36 items-center justify-center rounded-3xl bg-navy-900 text-5xl font-semibold tracking-tight text-white shadow-[0_24px_60px_-24px_rgba(20,43,58,0.6)] md:h-44 md:w-44" aria-hidden="true">
-              {iniciales}<span className="text-teal-500">.</span>
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={PERFIL.foto} alt={`Foto de ${PERFIL.nombre}`} width={176} height={176} className="h-36 w-36 rounded-full border-4 border-white bg-white object-cover shadow-[0_24px_60px_-24px_rgba(20,43,58,0.6)] md:h-44 md:w-44" />
             <div>
               <p className="text-sm font-semibold uppercase tracking-wider text-teal-600">Sobre mí</p>
               <h1 className="mt-3 text-4xl font-semibold leading-tight tracking-tight text-navy-900 sm:text-5xl">{PERFIL.nombre}</h1>
               <p className="mt-2 text-lg text-ink-soft">{PERFIL.titulo}</p>
               <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-ink-soft">
                 <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4" aria-hidden="true" />{PERFIL.ubicacion}</span>
-                <a href={PERFIL.github} className="inline-flex items-center gap-1.5 hover:text-navy-900"><GitHubIcon />GitHub</a>
+                <a href={PERFIL.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-medium text-navy-700 hover:text-teal-600">LinkedIn</a>
+                <a href={PERFIL.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-navy-900"><GitHubIcon />GitHub</a>
+                <a href={`mailto:${PERFIL.correo}`} className="inline-flex items-center gap-1.5 hover:text-navy-900"><Mail className="h-4 w-4" aria-hidden="true" />{PERFIL.correo}</a>
               </div>
             </div>
           </div>

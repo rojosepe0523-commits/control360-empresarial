@@ -1,10 +1,13 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mail, MessageCircle } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { SERVICIOS } from "@/data/servicios";
+import { PERFIL } from "@/data/perfil";
+import { BotonWhatsApp, WHATSAPP_URL } from "@/components/site/BotonWhatsApp";
 
 export function SiteFooter() {
   return (
+    <>
     <footer className="bg-navy-950 text-white/70">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
@@ -25,8 +28,12 @@ export function SiteFooter() {
         </div>
         <div>
           <h3 className="text-sm font-semibold text-white">Contacto</h3>
-          <p className="mt-4 text-sm">Escríbenos desde el formulario de diagnóstico y te respondemos por correo.</p>
-          <Link href="/#diagnostico" className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-teal-500 hover:text-white">
+          <ul className="mt-4 space-y-2.5 text-sm">
+            <li><a href={`mailto:${PERFIL.correo}`} className="inline-flex items-center gap-2 hover:text-white"><Mail className="h-4 w-4" aria-hidden="true" />{PERFIL.correo}</a></li>
+            <li><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white"><MessageCircle className="h-4 w-4" aria-hidden="true" />WhatsApp {PERFIL.whatsappVisible}</a></li>
+            <li><a href={PERFIL.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white">LinkedIn</a> · <a href={PERFIL.github} target="_blank" rel="noopener noreferrer" className="hover:text-white">GitHub</a></li>
+          </ul>
+          <Link href="/#diagnostico" className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-teal-500 hover:text-white">
             Solicitar diagnóstico <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>
@@ -43,5 +50,7 @@ export function SiteFooter() {
         </div>
       </div>
     </footer>
+    <BotonWhatsApp />
+    </>
   );
 }
