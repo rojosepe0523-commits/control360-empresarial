@@ -19,6 +19,8 @@ export function SiteFooter() {
             {SERVICIOS.map((s) => (
               <li key={s.id}><Link href={s.href} className="hover:text-white">{s.titulo}</Link></li>
             ))}
+            <li><Link href="/casos" className="hover:text-white">Casos reales</Link></li>
+            <li><Link href="/sobre-mi" className="hover:text-white">Sobre mí</Link></li>
           </ul>
         </div>
         <div>

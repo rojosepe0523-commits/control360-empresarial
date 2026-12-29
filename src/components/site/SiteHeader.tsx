@@ -9,8 +9,8 @@ import { buttonClass } from "@/components/ui/Button";
 const links = [
   { href: "/#soluciones", label: "Plataforma" },
   { href: "/servicios", label: "Servicios" },
-  { href: "/#beneficios", label: "Beneficios" },
-  { href: "/#demostracion", label: "Demostración" },
+  { href: "/casos", label: "Casos" },
+  { href: "/sobre-mi", label: "Sobre mí" },
 ];
 
 export function SiteHeader() {
