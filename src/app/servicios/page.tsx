@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, LayoutDashboard } from "lucide-react";
 import { ServicePage } from "@/components/site/ServicePage";
 import { ServiciosSection } from "@/components/site/ServiciosSection";
+import { BannerAutodiagnostico } from "@/components/site/BannerAutodiagnostico";
 
 export const metadata: Metadata = {
   title: "Servicios",
@@ -39,6 +40,7 @@ export default function ServiciosPage() {
           </div>
         </section>
         <ServiciosSection titulo={false} />
+        <BannerAutodiagnostico />
       </div>
     </ServicePage>
   );

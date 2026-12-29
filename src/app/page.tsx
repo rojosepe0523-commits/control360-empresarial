@@ -8,6 +8,7 @@ import { DashboardPreview } from "@/components/site/DashboardPreview";
 import { DiagnosticForm } from "@/components/site/DiagnosticForm";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { ServiciosSection } from "@/components/site/ServiciosSection";
+import { BannerAutodiagnostico } from "@/components/site/BannerAutodiagnostico";
 import { buttonClass } from "@/components/ui/Button";
 
 const problemas = [
@@ -125,6 +126,7 @@ export default function Home() {
 
         {/* SERVICIOS */}
         <ServiciosSection />
+        <BannerAutodiagnostico />
 
         {/* BENEFICIOS */}
         <section id="beneficios" className="scroll-mt-16 bg-navy-900 py-20 text-white">
